@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111b">
+  <meta name="description" content="YANGIYIL BUNKERI — qishdan omon qolish uchun jamoa toping.">
+  <title>YANGIYIL BUNKERI — Qishdan keyin</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fatal-panel" id="fatal-panel" hidden><span class="micro">ALOQA HOLATI</span>
+    <h1>Serverga ulanib bo‘lmadi</h1>
+    <p>Internetni tekshiring va sahifani qayta yuklang.</p><button class="button outline"
+      id="retry-auth">Qayta urinish</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brand-home" aria-label="Bosh sahifa"><span
+          class="brand-glyph">YB</span><span>YANGIYIL<br><b>BUNKERI</b></span></button>
+      <nav class="desktop-nav" aria-label="Asosiy menyu"><button data-page="home">UY</button><button
+          data-page="lobby">O‘YNA</button><button data-page="lobby">LOBBY</button><button
+          data-page="leaderboard">REYTING</button><button data-page="profile">PROFIL</button></nav>
+      <div class="top-actions"><span class="connection"
+          id="connection-state"><i></i><span>ULANMOQDA</span></span><button class="wallet-chip"
+          id="balance-chip"><span>◆</span><b id="header-credits">—</b><small>KREDIT</small></button><button
+          class="avatar-mini" id="avatar-mini" aria-label="Profil">—</button></div>
+    </header>
+
+    <main id="pages">
+      <section class="page active" id="home-page">
+        <div class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <div class="moon"></div>
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-front"></div>
+            <div class="storm-lines"></div>
+            <div class="bunker-art">
+              <div class="bunker-lip"></div>
+              <div class="bunker-wall"><i class="light light-one"></i><i class="light light-two"></i><i
+                  class="light light-three"></i><span class="bunker-door"></span><span class="bunker-name">SEKTOR 07 ·
+                  PANOH</span></div>
+              <div class="bunker-base"></div>
+            </div>
+            <div class="supply-crate"><span>SUPPLY / 07</span><b>◆</b><small>QUTQARUV TO‘PLAMI</small></div>
+            <div class="warm-lantern"><i></i><span></span></div>
+            <div class="holiday-pine"><i></i><b>★</b><span></span><em></em></div>
+            <div class="scene-sticker"><span>QOR BO‘RONI</span><b>−38°</b><small>ALOQA: ZAIF</small></div>
+            <div class="signal"><i></i> OXIRGI SIGNAL <b>● ● ● ○</b></div>
+            <div class="coordinates">52° 14′ N<br>41° 08′ E</div>
+            <div class="art-caption">TASHQI HARORAT <b>−38°C</b></div>
+          </div>
+          <div class="hero-content"><span class="eyebrow"><i></i> 2047 · QUTQARUV PROTOKOLI FAOL</span>
+            <h1>YANGIYIL<br><em>BUNKERI</em></h1>
+            <p class="hero-lede">Qor bo‘ronidan panoh top. Jamoa bilan bunkerga kir.</p>
+            <div class="hero-actions"><button class="button primary hero-enter" id="play-now"><span>BUNKERGA KIRISH<small>Ochiq xonalarni toping</small></span><b>↗</b></button><button class="button create-hero" id="create-home"><span>＋ &nbsp; XONA YARATISH</span></button><button class="button text" id="explore-world">DUNYONI O‘RGAN <span>↓</span></button></div>
+            <div class="hero-foot"><span>01 / OMON QOLISH</span><span>QARORLAR JAMOA BILAN QABUL QILINADI</span></div>
+          </div>
+          <div class="hero-index">YB—01 <span>YER OSTI YASHASH TIZIMI</span></div>
+        </div>
+
+        <section class="world-section" id="world-section">
+          <div class="section-mark"><span>01</span><i></i> DUNYO</div>
+          <div class="world-grid">
+            <div>
+              <h2>Sukutdan keyin<br><em>kim qoladi?</em></h2>
+              <p>Qor bo‘roni ortida eski dunyo yo‘q. Yagona imkon — boshqalar bilan birga bunkerga yetib borish.</p>
+              <button class="under-link" data-page="lobby">Ochiq xonalarni ko‘rish <b>↗</b></button>
+            </div>
+            <div class="world-panel">
+              <div class="world-radar"><span class="radar-ring r1"></span><span class="radar-ring r2"></span><span
+                  class="radar-ring r3"></span><i class="radar-sweep"></i><b>07</b><small>SEKTOR</small><i
+                  class="radar-dot"></i></div>
+              <div class="world-panel-meta"><span class="micro">TARMOQ HOLATI</span><b>ALOQA CHEKLANGAN</b><small>Ochiq
+                  bunkerlar: <strong id="world-open-rooms">—</strong></small></div>
+              <div class="world-rule">“Yolg‘iz omon qolib bo‘lmaydi.”</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="survival-section">
+          <div class="section-mark"><span>02</span><i></i> TAJRIBA</div>
+          <div class="survival-head">
+            <h2>Bir eshik.<br><em>Ko‘p taqdir.</em></h2>
+            <p>Bu platforma hozircha jamoa yig‘ish, tayyorlik va o‘yin boshlanishini boshqaradi. O‘yin raundlari hali
+              ishlab chiqilmoqda.</p>
+          </div>
+          <div class="experience-strip">
+            <article><span class="strip-num">A / 01</span>
+              <div class="strip-icon" aria-hidden="true">📡</div>
+              <h3>Signal toping</h3>
+              <p>Ochiq xonalar ro‘yxatiga qo‘shiling yoki shaxsiy taklif yarating.</p>
+            </article>
+            <article><span class="strip-num">A / 02</span>
+              <div class="strip-icon" aria-hidden="true">🧭</div>
+              <h3>Jamoa tuzing</h3>
+              <p>4–12 nafar o‘yinchi bitta kutish xonasida to‘planadi.</p>
+            </article>
+            <article><span class="strip-num">A / 03</span>
+              <div class="strip-icon" aria-hidden="true">🔐</div>
+              <h3>Eshik yopiladi</h3>
+              <p>READY belgilang yoki taymer tugashini kuting. Kredit serverda tekshiriladi.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lobby-portal">
+          <div class="portal-visual"><span class="portal-mark">YB / 07</span><div class="portal-door"><i></i><b>VAQTINCHA PANOH</b></div><span class="portal-light"></span></div>
+          <div class="portal-copy"><span class="section-mark"><span>03</span><i></i> BUNKER LOBBY</span><h2>Jamoa kutyapti.<br><em>Sen ham kir.</em></h2><p>Ochiq xonalarni ko‘r, taklif kodi bilan qo‘shil yoki o‘zing yangi xona yarat.</p><div class="portal-actions"><button class="button primary" id="portal-find">OCHIQ XONALARNI KO‘RISH <b>↗</b></button><button class="button outline" id="portal-create">YANGI XONA YARATISH <b>＋</b></button></div><span class="portal-live"><i></i> HOZIR OCHIQ <b id="lobby-open-count">—</b> XONA</span></div>
+        </section>
+
+        <section class="network-section">
+          <div class="section-mark"><span>04</span><i></i> BUNKER TARMOG‘I</div>
+          <div class="network-head">
+            <div>
+              <h2>Jonli <em>signal.</em></h2>
+              <p>Hozir kutayotgan jamoalar va platforma ko‘rsatkichlari.</p>
+            </div><button class="under-link" data-page="lobby">Barcha xonalar ↗</button>
+          </div>
+          <div class="network-grid">
+            <div id="home-room-list" class="home-rooms">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+            <div class="telemetry">
+              <div><span>RO‘YXATDAGI O‘YINCHILAR</span><b id="stat-players">—</b></div>
+              <div><span>BOSHLANGAN XONALAR</span><b id="stat-started">—</b></div>
+              <div><span>SARFLANGAN KREDIT</span><b id="stat-spent">—</b></div>
+              <div><span>SIZNING O‘YINLARINGIZ</span><b id="stat-games">—</b></div>
+            </div>
+          </div>
+          <div class="activity-row"><span class="micro">SHAXSIY SO‘NGGI FAOLLIK</span>
+            <div id="home-activity">Hozircha kredit amaliyoti yo‘q.</div>
+          </div>
+        </section>
+        <section class="community-section">
+          <div class="community-sign"><span class="micro">YB / ULANISH QOIDASI</span>
+            <h2>Har bir xona<br>bir imkoniyat.</h2>
+            <p>Jamoa toping, 30 kreditlik kirish narxini tekshiring va taymer tugashidan oldin READY bo‘ling.</p><button
+              class="button primary" data-page="lobby">BUNKERNI IZLASH <b>↗</b></button>
+          </div>
+          <div class="community-coordinates"><span>QUTQARUV TIZIMI</span><b>YANGIYIL<br>BUNKERI</b><small>YOPIQ TARMOQ ·
+              2047</small></div>
+        </section>
+        <footer class="site-footer"><span>YB / YANGIYIL BUNKERI</span><span>SQLITE · TELEGRAM MINI APP ·
+            SOCKET.IO</span><button data-page="rules">Tizim qoidalari ↗</button></footer>
+      </section>
+
+      <section class="page" id="lobby-page">
+        <div class="page-top"><button class="back-link" data-page="home">← Bosh sahifa</button><span class="micro">02 /
+            JAMOA TARMOG‘I</span></div>
+        <div class="page-title">
+          <div><span class="eyebrow">JONLI QUTQARUV KANALI</span>
+            <h1>Xonalar <em>tarmog‘i.</em></h1>
+            <p>Haqiqiy o‘yinchilar yaratgan kutish xonalari.</p>
+          </div><button class="button primary" id="create-open">🛠️ &nbsp; XONA OCHISH</button>
+        </div>
+        <div class="lobby-shortcuts" aria-label="Xona tanlash">
+          <button class="shortcut-card find-shortcut" id="quick-find"><span class="shortcut-icon">🔎</span><span class="shortcut-copy"><b>Ochiq xona topish</b><small>O‘yinchilar kutayotgan jamoalarni ko‘ring</small></span><i>↓</i></button>
+          <button class="shortcut-card code-shortcut" id="quick-code"><span class="shortcut-icon">🔑</span><span class="shortcut-copy"><b>Taklif kodi bormi?</b><small>Kodni kiriting va jamoangizga qo‘shiling</small></span><i>↓</i></button>
+        </div>
+        <div class="lobby-toolbar" id="lobby-toolbar">
+          <label class="room-search"><span>⌕</span><input type="search" id="room-search" placeholder="Xona kodi yoki egasini izlash" autocomplete="off"></label>
+          <div class="segmented"><button class="selected" data-filter="all">Barcha ochiq</button><button
+              data-filter="waiting">Kutmoqda</button><button data-filter="countdown">Taymer</button></div><label
+            class="sort-control">SARALASH <select id="room-sort">
+              <option value="players">O‘yinchilar soni</option>
+              <option value="newest">Eng yangi</option>
+              <option value="code">Xona kodi</option>
+            </select></label><button class="icon-control" id="refresh-rooms" aria-label="Xonalarni yangilash">↻</button>
+        </div>
+        <div id="public-room-list" class="room-grid"></div>
+        <div class="empty-block" id="rooms-empty" hidden><span>∅</span><b>Signal topilmadi</b>
+          <p>Hozircha ochiq xona yo‘q. Birinchi xonani siz yarating.</p><button class="under-link"
+            id="empty-create">Yangi xona yaratish ↗</button>
+        </div>
+        <div class="private-entry" id="private-entry">
+          <div><span class="micro">MAXFIY KANAL</span>
+            <h2>Taklif kodi bilan kirish</h2>
+            <p>Do‘stingiz yuborgan 5 belgili kodni kiriting.</p>
+          </div>
+          <form id="join-private-form"><input id="private-code" maxlength="5" autocomplete="off" placeholder="ABCDE"
+              aria-label="Xona kodi" required><button class="button outline" type="submit">KODNI TEKSHIRISH ↗</button>
+          </form>
+        </div>
+        <div class="notice-line">KAMIDA 4 O‘YINCHI <i></i> KO‘PI BILAN 12 <i></i> KIRISH: <b id="fee-display">—</b>
+          KREDIT</div>
+      </section>
+
+      <section class="page" id="room-page">
+        <div class="page-top"><button class="back-link" id="room-back">← Xonalar</button><span class="micro"
+            id="room-type-label">PUBLIC BUNKER</span></div>
+        <div class="room-hero">
+          <div><span class="eyebrow">JAMOA YIG‘ILMOQDA</span>
+            <h1 id="room-code-label">#-----</h1>
+            <p>Egasi: <b id="owner-name">—</b> <button class="copy-code" id="copy-room-code" hidden>NUSXALASH □</button>
+            </p>
+          </div>
+          <div class="room-stamp" id="room-state">KUTMOQDA</div>
+        </div>
+        <div class="room-console">
+          <div class="countdown-module"><span class="micro">BOSHLANISHGACHA</span><strong id="countdown">—:—</strong>
+            <div class="countdown-track"><i id="countdown-progress"></i></div>
+            <p id="countdown-caption">Jamoa to‘planmoqda</p>
+          </div>
+          <div class="room-facts">
+            <div><span>O‘YINCHILAR</span><b id="player-count">0/12</b></div>
+            <div><span>KIRISH NARXI</span><b><i>◆</i> <span id="lobby-entry-cost">30</span></b></div>
+            <div><span>MINIMUM JAMOA</span><b id="minimum-count">4 O‘YINCHI</b></div>
+          </div>
+        </div>
+        <div class="roster-heading">
+          <div><span class="micro">BUNKER ICHIDA</span>
+            <h2>Jamoa ro‘yxati</h2>
+          </div><span class="live-tag"><i></i> JONLI</span>
+        </div>
+        <div id="player-list" class="roster"></div>
+        <div class="room-actions" id="lobby-actions"><button class="button primary ready-button" id="ready-button">●
+            &nbsp; READY</button><button class="button danger" id="leave-lobby">XONADAN CHIQISH</button></div>
+        <p class="room-hint" id="lobby-hint">Kamida 4 o‘yinchi kerak. Hamma READY bo‘lsa, o‘yin oldinroq boshlanadi.</p>
+        <div class="started-panel" id="started-card" hidden><span class="micro">BOSQICH 01 / BOSHLANDI</span>
+          <h2>Jamoa bunkerga kirdi.</h2>
+          <p>Multiplayer xona va kredit hisob-kitobi ishladi. O‘yin raundlari hamda g‘alaba natijasi hali mavjud emas.
+          </p><button class="button outline" data-page="history">Tarixni ko‘rish ↗</button>
+        </div>
+      </section>
+
+      <section class="page" id="game-page">
+        <div class="page-top"><button class="back-link" data-page="profile">← Profil</button><span class="micro">09 /
+            O‘YIN MAYDONI</span></div>
+        <div class="game-layout">
+          <div class="game-stage">
+            <div class="game-horizon"></div>
+            <div class="game-lock">YB<span>07</span></div>
+            <div class="game-stage-copy"><span class="eyebrow">BUNKER ESHIGI YOPILDI · <b
+                  id="game-room-code">#-----</b></span>
+              <h1>Jamoa<br><em>ichkarida.</em></h1>
+              <p>Server xona va kredit tekshiruvini muvaffaqiyatli yakunladi.</p>
+              <div class="game-phase"><span class="micro">HOZIRGI BOSQICH</span><b>O‘YIN MEXANIKASI
+                  KUTILMOQDA</b><small>Raundlar va tanlovlar hali qo‘shilmagan.</small></div>
+            </div>
+            <div class="game-coordinates">YB / ISHGA TUSHIRILDI<br><span id="game-started-at">—</span></div>
+          </div>
+          <aside class="game-aside"><span class="micro">HAQIQIY XONA MA’LUMOTI</span>
+            <h2>O‘yin hisoboti</h2>
+            <div class="game-stat"><span>JAMOA</span><b id="game-player-count">—</b></div>
+            <div class="game-stat"><span>HAR BIR O‘YINCHI</span><b id="game-entry-cost">— ◆</b></div>
+            <div class="game-stat"><span>G‘ALABA NATIJASI</span><b class="not-recorded">QAYD ETILMAYDI</b></div>
+            <div class="game-aside-note">Bu bosqichda faqat multiplayer lobby ishlaydi. Soxta topshiriq, raund yoki
+              natija ko‘rsatilmaydi.</div><button class="button outline" data-page="history">O‘YIN TARIXI
+              ↗</button><button class="button text" data-page="leaderboard">Reytingga o‘tish →</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="profile-page">
+        <div class="page-top"><button class="back-link" data-page="home">← Bosh sahifa</button><span class="micro">04 /
+            O‘YINCHI DOSYESI</span></div>
+        <div class="profile-banner">
+          <div class="avatar-large" id="profile-avatar"><img id="profile-avatar-img" alt="" hidden><span id="profile-avatar-initials">—</span></div>
+          <div><span class="eyebrow">QUTQARUV RO‘YXATI</span>
+            <h1 id="profile-name">O‘yinchi</h1>
+            <p id="profile-handle">Telegram profili</p>
+          </div>
+          <div class="player-id">ID <b id="profile-id">—</b></div>
+        </div>
+        <div class="stat-panels">
+          <article><span>O‘YINLAR</span><b id="profile-games">0</b><small>boshlangan xonalardagi ishtirok</small>
+          </article>
+          <article><span>G‘ALABALAR</span><b id="profile-wins">0</b><small>serverda qayd etilgan</small></article>
+          <article><span>MAG‘LUBIYATLAR</span><b>—</b><small>natijalar tizimi hali qo‘shilmagan</small></article>
+        </div>
+        <div class="profile-details">
+          <div><span class="micro">AKKAUNT MA’LUMOTI</span>
+            <h2>Ro‘yxat yozuvi</h2>
+          </div>
+          <dl>
+            <div>
+              <dt>Ro‘yxatdan o‘tgan</dt>
+              <dd id="profile-registered">—</dd>
+            </div>
+            <div>
+              <dt>Hozirgi balans</dt>
+              <dd id="profile-credit-detail">—</dd>
+            </div>
+            <div>
+              <dt>O‘yin hisoboti</dt>
+              <dd>G‘alaba va mag‘lubiyat faqat natija mexanikasi paydo bo‘lgach yoziladi.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="shortcut-grid"><button data-page="history">O‘YIN TARIXI <b>↗</b></button><button
+            data-page="wallet">KREDIT HAMYONI <b>↗</b></button><button data-page="leaderboard">REYTING <b>↗</b></button>
+        </div>
+      </section>
+
+      <section class="page" id="wallet-page">
+        <div class="page-top"><button class="back-link" data-page="profile">← Profil</button><span class="micro">05 /
+            HISOB-KITOB</span></div>
+        <div class="page-title">
+          <div><span class="eyebrow">SHAFFOF HISOB</span>
+            <h1>Kredit <em>hamyoni.</em></h1>
+            <p>Kreditlar backend bazasidan olinadi; balansni bu sahifa o‘zgartirmaydi.</p>
+          </div><button class="icon-control" id="wallet-refresh" aria-label="Balansni yangilash">↻</button>
+        </div>
+        <div class="wallet-display"><span class="micro">MAVJUD BALANS</span><b
+            id="wallet-credits">—</b><span>KREDIT</span>
+          <div class="wallet-entry">O‘yin boshlanishidagi haq <strong id="wallet-entry-fee">—</strong></div>
+        </div>
+        <div class="list-heading">
+          <div><span class="micro">BAZA YOZUVLARI</span>
+            <h2>Kredit amaliyotlari</h2>
+          </div>
+        </div>
+        <div id="wallet-list" class="data-list"></div>
+        <div id="wallet-empty" class="empty-block" hidden><span>—</span><b>Hozircha amaliyot yo‘q</b>
+          <p>Kredit sarfi faqat xona boshlanganda yoziladi.</p>
+        </div>
+      </section>
+
+      <section class="page" id="history-page">
+        <div class="page-top"><button class="back-link" data-page="profile">← Profil</button><span class="micro">06 /
+            SAQLANGAN YO‘LLAR</span></div>
+        <div class="page-title">
+          <div><span class="eyebrow">SERVERDA QAYD ETILGAN</span>
+            <h1>O‘yin <em>tarixi.</em></h1>
+            <p>Faqat siz qatnashgan, serverda boshlangan xonalar.</p>
+          </div><button class="icon-control" id="history-refresh" aria-label="Tarixni yangilash">↻</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div id="history-empty" class="empty-block" hidden><span>⌁</span><b>Hali o‘yin qayd etilmagan</b>
+          <p>Xona boshlangach, ishtirokingiz shu yerda ko‘rinadi.</p><button class="under-link"
+            data-page="lobby">Xonalarni ko‘rish ↗</button>
+        </div>
+        <p class="data-note">Natijalar va g‘alaba/mag‘lubiyat hisoboti hozirgi backendda saqlanmaydi.</p>
+      </section>
+
+      <section class="page" id="leaderboard-page">
+        <div class="page-top"><button class="back-link" data-page="home">← Bosh sahifa</button><span class="micro">07 /
+            BUNKER REYTINGI</span></div>
+        <div class="page-title">
+          <div><span class="eyebrow">HAQIQIY NATIJALAR</span>
+            <h1>Omon qolganlar <em>ro‘yxati.</em></h1>
+            <p>Faqat bazada o‘yin natijasi mavjud bo‘lgan o‘yinchilar ko‘rsatiladi.</p>
+          </div><button class="icon-control" id="leaderboard-refresh" aria-label="Reytingni yangilash">↻</button>
+        </div>
+        <div class="leaderboard-head"><span># / O‘YINCHI</span><span>O‘YIN</span><span>G‘ALABA</span></div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+        <div id="leaderboard-empty" class="empty-block" hidden><span>∅</span><b>Reyting uchun natija yo‘q</b>
+          <p>Hozircha backendda hech bir o‘yin yakuni qayd qilinmagan.</p>
+        </div>
+      </section>
+
+      <section class="page" id="rules-page">
+        <div class="page-top"><button class="back-link" data-page="home">← Bosh sahifa</button><span class="micro">08 /
+            PROTOKOL</span></div><span class="eyebrow">TIZIM QOIDALARI</span>
+        <h1 class="rules-title">Bunkerga kirish<br><em>tartibi.</em></h1>
+        <div class="rules-list">
+          <article><span>01</span>
+            <div>
+              <h2>Jamoa tuzing</h2>
+              <p>Public xonani hammaga ochiq qoldiring yoki private xona yarating va 5 belgili kodni ulashing.</p>
+            </div>
+          </article>
+          <article><span>02</span>
+            <div>
+              <h2>O‘yinchilar yig‘ilsin</h2>
+              <p>Har bir kutish xonada 4–12 o‘yinchi bo‘lishi mumkin. Bir akkaunt bir paytda bitta kutish xonasida
+                qatnashadi.</p>
+            </div>
+          </article>
+          <article><span>03</span>
+            <div>
+              <h2>Taymer va READY</h2>
+              <p>To‘rtinchi o‘yinchi kelgach, 30 soniya boshlanadi. Hamma READY bo‘lsa, xona ertaroq boshlanishi mumkin.
+              </p>
+            </div>
+          </article>
+          <article><span>04</span>
+            <div>
+              <h2>Kredit tekshiruvi</h2>
+              <p>O‘yin boshlanishida 30 kredit har bir mos o‘yinchidan SQLite tranzaksiyasida bir marta olinadi.
+                Miqdori: <b id="rules-fee">—</b> kredit. Mablag‘i yetmagan o‘yinchi kiritilmaydi.</p>
+            </div>
+          </article>
+          <article><span>05</span>
+            <div>
+              <h2>Keyingi bosqich</h2>
+              <p>Raundlar, tanlovlar va g‘alaba natijalari hali ishlab chiqilmagan. Reyting va tarixda mavjud bo‘lmagan
+                natijalar ko‘rsatilmaydi.</p>
+            </div>
+          </article>
+        </div><button class="button primary" data-page="lobby">XONALARGA O‘TISH ↗</button>
+      </section>
+    </main>
+
+    <nav class="mobile-dock" aria-label="Mini App menyusi"><button data-page="home"><i>⌂</i><span>Bosh
+          sahifa</span></button><button data-page="lobby"><i>⌖</i><span>Xonalar</span></button><button
+        data-page="history"><i>◷</i><span>Tarix</span></button><button
+        data-page="profile"><i>◉</i><span>Profil</span></button></nav>
+  </div>
+
+  <dialog id="create-dialog">
+    <form method="dialog" class="create-dialog"><button class="dialog-close" value="cancel"
+        aria-label="Yopish">×</button><span class="eyebrow">YANGI JAMOA</span>
+      <h2>Xona turini tanlang.</h2>
+      <p>Mavjud server sozlamalari: 4–12 o‘yinchi, 30 soniyalik taymer, 30 kredit kirish haqi.</p>
+      <div class="create-options"><button type="button" data-create="public"><span>◉</span><b>Ochiq xona</b><small>Ochiq
+            ro‘yxatda ko‘rinadi</small><i>↗</i></button><button type="button"
+          data-create="private"><span>⌑</span><b>Maxfiy xona</b><small>Kod orqali kirish mumkin</small><i>↗</i></button>
+      </div><span class="micro">SIG‘IM SOZLAMASI: 4 — 12 O‘YINCHI</span>
+    </form>
+  </dialog>
+  <script src="socket.io/socket.io.js"></script>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
